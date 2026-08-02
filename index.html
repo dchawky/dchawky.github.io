@@ -7,5 +7,33 @@
     <h1>Jade Dupont</h1>
     <h2>3D Character Artist Portfolio</h2>
     <p>Site en construction... La magie arrive bientôt ! 🎨✨</p>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jade Dupont | 3D Character Artist</title>
+    
+    <!-- 1. Script gratuit officiel de Google pour lire la 3D -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+<body style="background-color: #121212; color: white; font-family: Arial, sans-serif; text-align: center; margin: 0; padding: 40px 20px;">
+
+    <h1>Jade Dupont</h1>
+    <p style="color: #aaa;">3D Character Artist — Portfolio</p>
+
+    <!-- 2. Le lecteur 3D interactif -->
+    <div style="max-width: 800px; margin: 30px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <model-viewer 
+            src="vampire.glb" 
+            alt="Modèle 3D de mon personnage" 
+            auto-rotate 
+            camera-controls 
+            shadow-intensity="1"
+            style="width: 100%; height: 500px; background-color: #1e1e1e;">
+        </model-viewer>
+    </div>
+
+    <p style="font-size: 14px; color: #888;">💡 Maintiens le clic gauche pour faire tourner le modèle, utilise la molette pour zoomer.</p>
 </body>
 </html>
