@@ -1,31 +1,162 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Jade Dupont | 3D Character Artist</title>
-</head>
-<body style="background-color: #121212; color: white; font-family: sans-serif; text-align: center; padding-top: 50px;">
-    <h1>DELECHENEAU Anavai</h1>
-    <h2>3D Character Artist Portfolio</h2>
-    <p>Site en construction...</p>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Navai's Portfolio — 3D Character Artist</title>
+  <meta name="description" content="Portfolio of Anavai Delecheneau, 3D character artist: character book, environment book, prints and game jams.">
+  <meta name="theme-color" content="#000F08">
 
-<html lang="fr">
-    
-    <!-- 1. Script gratuit officiel de Google pour lire la 3D -->
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-</head>
-<body style="background-color: #121212; color: white; font-family: Arial, sans-serif; text-align: center; margin: 0; padding: 40px 20px;">
+  <link rel="preload" href="fonts/Fidalga-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="images/star.png" as="image">
+  <link rel="preload" href="images/portrait.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 
-    <!-- 2. Le lecteur 3D interactif -->
-    <div style="max-width: 800px; margin: 30px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-        <model-viewer 
-            src="vampire.glb" 
-            alt="Modèle 3D de mon personnage" 
-            auto-rotate 
-            camera-controls 
-            shadow-intensity="1"
-            style="width: 100%; height: 500px; background-color: #1e1e1e;">
-        </model-viewer>
+  <!-- Lecteur 3D de Google (le même que dans ta première version) -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <!-- Animations -->
+  <script defer src="js/gsap.min.js"></script>
+  <!-- Tes données (modifie js/data.js) puis la logique du site -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+
+  <noscript><style>#bg{-webkit-mask-image:none;mask-image:none}.title{visibility:visible}.ltr,.dock,.hint{opacity:1!important}.orb,.me-inner{pointer-events:auto}</style></noscript>
+</head>
+<body>
+
+  <!-- Filtre « dessin à la main » : fait légèrement trembler les contours (effet boil) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="boil" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence id="boil-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <linearGradient id="jamGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#D72E2E"/>
+        <stop offset="1" stop-color="#E3D473"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ═════════ FOND DYNAMIQUE ═════════ -->
+  <div id="bg" aria-hidden="true">
+    <div id="bg-videos"></div>
+    <div class="blobs">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
+      <i class="blob accent"></i>
+    </div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ═════════ EFFETS D'EXPLOSION (rempli par main.js) ═════════ -->
+  <div id="fx" aria-hidden="true"></div>
+
+  <!-- ═════════ L'ÉTOILE QUI REBONDIT, PUIS EXPLOSE ═════════ -->
+  <div id="star" aria-hidden="true"><img src="images/star.png" alt="" decoding="async"></div>
+
+  <!-- ═════════ ACCUEIL ═════════ -->
+  <main id="stage" class="stage">
+    <h1 class="title" aria-label="Navai's Portfolio">
+      <span class="word">Navai's</span>
+      <span class="word">Portfolio</span>
+    </h1>
+
+    <div id="orbit" class="orbit">
+      <!-- MOI, au centre -->
+      <a class="me" href="#me" data-key="me" data-cursor="Me" aria-label="Me — about">
+        <div class="me-inner"></div>
+      </a>
+
+      <!-- Les éléments qui gravitent (cliquables) -->
+      <a class="orb" href="#character" data-key="character" data-cursor="Open" data-tilt="-12"
+         style="--c:var(--tomato);--ink:var(--onyx);--line:var(--onyx)" aria-label="Character book">
+        <svg class="orb-art" viewBox="0 0 180 200" aria-hidden="true">
+          <path class="blob-shape" d="M20 52C34 14 118 6 150 28C180 50 172 122 158 162C138 198 58 196 30 168C6 138 6 86 20 52Z"/>
+          <g class="lines">
+            <path d="M40 36L136 26L148 152L48 164Z"/>
+            <path d="M58 40L66 160"/>
+            <path d="M84 62L128 58M86 82L124 78"/>
+          </g>
+        </svg>
+        <span class="orb-label">Character<br>book</span>
+      </a>
+
+      <a class="orb" href="#enviro" data-key="enviro" data-cursor="Open" data-tilt="9"
+         style="--c:var(--teal);--ink:var(--sand);--line:var(--sand)" aria-label="Enviro book">
+        <svg class="orb-art" viewBox="0 0 180 200" aria-hidden="true">
+          <path class="blob-shape" d="M26 40C60 8 140 12 164 44C182 80 160 140 150 170C120 200 50 192 26 160C4 126 8 70 26 40Z"/>
+          <g class="lines">
+            <path d="M34 44L128 30L142 156L42 170Z"/>
+            <path d="M52 48L60 166"/>
+            <path d="M80 70C96 56 110 84 126 66M82 100L122 94"/>
+          </g>
+        </svg>
+        <span class="orb-label">Enviro<br>book</span>
+      </a>
+
+      <a class="orb" href="#print" data-key="print" data-cursor="Open" data-tilt="10"
+         style="--c:var(--amethyst);--ink:var(--sand);--line:var(--sand)" aria-label="Print">
+        <svg class="orb-art" viewBox="0 0 180 200" aria-hidden="true">
+          <path class="blob-shape" d="M16 60C30 20 130 4 160 40C184 74 170 130 150 168C118 202 52 196 28 160C8 130 6 84 16 60Z"/>
+          <g class="lines">
+            <path d="M36 34L120 28L146 56L138 154L44 162Z"/>
+            <path d="M120 28L124 60L146 56"/>
+            <path d="M58 92L120 86M60 114L116 108"/>
+          </g>
+        </svg>
+        <span class="orb-label">Print</span>
+      </a>
+
+      <a class="orb" href="#jam" data-key="jam" data-cursor="Open" data-tilt="-7"
+         style="--c:url(#jamGrad);--ink:var(--onyx);--line:var(--onyx)" aria-label="Jam">
+        <svg class="orb-art" viewBox="0 0 180 200" aria-hidden="true">
+          <path class="blob-shape jam" d="M22 56C46 30 78 62 104 44C128 28 152 44 166 36C170 80 158 112 168 150C140 168 120 142 92 160C68 174 46 160 24 170C30 130 14 96 22 56Z"/>
+          <g class="lines">
+            <path d="M36 66C60 50 86 76 112 62C132 52 144 62 152 58"/>
+            <path d="M40 150C62 136 84 158 108 146C128 138 140 146 152 142"/>
+          </g>
+        </svg>
+        <span class="orb-label">Jam</span>
+      </a>
     </div>
 
+    <p class="hint" aria-hidden="true">Click on what's colored ✦</p>
+  </main>
+
+  <!-- ═════════ BARRE DU BAS ═════════ -->
+  <footer class="dock">
+    <div class="dock-left">
+      <span class="pill" id="avail"><i></i><span id="avail-text">Open to work</span></span>
+    </div>
+    <nav class="dock-mid" aria-label="Sections">
+      <a href="#me" data-key="me" data-cursor="Me">Me</a>
+      <a href="#character" data-key="character" data-cursor="Open">Character book</a>
+      <a href="#enviro" data-key="enviro" data-cursor="Open">Enviro book</a>
+      <a href="#print" data-key="print" data-cursor="Open">Print</a>
+      <a href="#jam" data-key="jam" data-cursor="Open">Jam</a>
+    </nav>
+    <div class="dock-right">
+      <button type="button" id="pause" aria-pressed="false">Pause animations</button>
+    </div>
+  </footer>
+
+  <!-- ═════════ PANNEAU DE SECTION (rempli par main.js) ═════════ -->
+  <aside id="panel" class="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Section">
+    <button type="button" class="back" data-cursor="Back">
+      <img src="images/star.png" alt="" aria-hidden="true">
+      <span>Back</span>
+    </button>
+    <div id="panel-body"></div>
+  </aside>
+
+  <div id="jam-preview" class="jam-preview" aria-hidden="true"><img alt=""></div>
+  <div id="lightbox" class="lightbox" aria-hidden="true"><img alt=""></div>
+
+  <!-- Curseur personnalisé -->
+  <div id="cursor" class="cursor" aria-hidden="true"><span></span></div>
 </body>
 </html>
